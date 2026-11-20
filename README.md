@@ -79,7 +79,7 @@ All defined in `docker-compose.qlever.yml`.
 ## Check status
 
 ```bash
-./check.sh
+./check-goethe-faust-stack.sh
 ```
 
 Reports which services are running and offers to continue setup
@@ -94,7 +94,7 @@ Register once after `./setup.sh up`:
 ./setup.sh mcp-add
 ```
 
-Or run `./check.sh` — it will detect if MCP is unregistered and prompt.
+Or run `./check-goethe-faust-stack.sh` — it will detect if MCP is unregistered and prompt.
 
 ## MCP — OpenWebUI (browser chat)
 
@@ -107,7 +107,7 @@ docker compose -f docker-compose.qlever.yml --env-file .env.runtime \
   up -d mcpo
 ```
 
-Or run `./check.sh` — it will detect MCPO is down and offer to start it,
+Or run `./check-goethe-faust-stack.sh` — it will detect MCPO is down and offer to start it,
 then print the Tools URL.
 
 **Mac / Server A:** install Ollama natively (Docker does not expose
@@ -133,7 +133,7 @@ when connected.
 
 ![OpenWebUI Integrations — Manage Tool Servers](notes/images/screenshot-openwebui-admin.png)
 
-(Run `./check.sh` on this server to get the exact URL.)
+(Run `./check-goethe-faust-stack.sh` on this server to get the exact URL.)
 
 > **Note**: MCPO tool servers are not reliably invoked by Ollama
 > (known upstream bug). Also add the native Python tool:
