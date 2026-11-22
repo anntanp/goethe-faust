@@ -15,8 +15,8 @@ Assumes: - The 2014 elements are those Rühle, Schulze & Büchner (2014, DC-2014
            schema still contains (gemea/data/schema/json_schema_paths.csv, checked 2026-11-22).
          - An element counts as used when its path holds a non-empty value; lists and single objects
            are both handled, since the JSON has both forms (e.g. Event and Event[]).
-         - The sector is the first URI in provider-info.domains[], as in analyse_items.py; labels follow
-           Ann's sector codes (1 Archive, 2 Library, 3 Monument, 4 Research, 5 Media, 6 Museum, 7 Other).
+         - The sector is the first URI in provider-info.domains[], as in analyse_items.py; labels are the
+           English skos:prefLabel of each concept at ddb.vocnet.org (fetched 2026-11-22).
          - A gzip stream cannot seek, so an interrupted run restarts from the beginning; one pass over the
            Goethe-Faust corpus takes a few minutes. Counters are bounded by sectors x elements x versions,
            not by the number of records.
@@ -42,7 +42,7 @@ VERSIONS_CSV = "mapping-version-by-sector.csv"
 SECTOR_LABELS = {
     "http://ddb.vocnet.org/sparte/sparte001": "Archive",
     "http://ddb.vocnet.org/sparte/sparte002": "Library",
-    "http://ddb.vocnet.org/sparte/sparte003": "Monument",
+    "http://ddb.vocnet.org/sparte/sparte003": "Monument protection",
     "http://ddb.vocnet.org/sparte/sparte004": "Research",
     "http://ddb.vocnet.org/sparte/sparte005": "Media",
     "http://ddb.vocnet.org/sparte/sparte006": "Museum",

@@ -213,6 +213,8 @@ Reports top N dc:type and dc:subject values for records within a given
 
 ### `analyse_items.py`
 Aggregates item-level statistics across 6 dimensions from the raw JSONL.
+Sector labels are the German `skos:prefLabel` at ddb.vocnet.org (fixed 2026-11-22; 003–007 were wrong);
+test: `scripts/tests/test_analyse_items_labels.py`.
 
 - **Input**: `data/items-all-goethe-faust.json`
 - **Output**: `output/items-analysis.json`
@@ -436,9 +438,24 @@ the TGDK paper (mocho), 2026-11-22.
   (`fiz/mocho/data/processed/`)
 - **Notes**:
   - Sector = first URI in `provider-info.domains[]`, as in `analyse_items.py`;
-    labels: sparte001 Archive, 002 Library, 003 Monument, 004 Research,
+    labels = English `skos:prefLabel` at ddb.vocnet.org (fetched 2026-11-22):
+    sparte001 Archive, 002 Library, 003 Monument protection, 004 Research,
     005 Media, 006 Museum, 007 Other
   - `mapping-version` is DDB's per-dataset mapping version, not a DDB-EDM
     model version
   - A gzip stream cannot seek, so an interrupted run restarts from the start
     (one pass takes about 15 s)
+
+### `inspect_json_schema.py`
+Enumerates every leaf JSON path across the records of one JSON file and
+classifies the observed value types.
+
+- **Input**: a JSON array of records, given as the only argument
+  (documented example: `data/items-excerpt-1000.json`)
+- **Output**: stdout path list; `data/ddbedm/json_schema_paths.csv`
+- **Usage**: `python3 scripts/inspect_json_schema.py data/items-excerpt-1000.json`
+- **Dependencies**: standard library only
+- **Notes**: the CSV does not record which input it was made from; the copy
+  dated 2026-05-02 (also at `gemea/data/schema/json_schema_paths.csv`) lists
+  the paths seen in a Goethe-Faust sample, not DDB's full schema (entry added
+  2026-11-22)

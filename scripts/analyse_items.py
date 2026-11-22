@@ -43,14 +43,17 @@ RECORD_TYPE_LABELS = {
     "http://www.rjm.de/denkxweb/denkxml/":              "DenkXweb",
 }
 
+# German skos:prefLabel of each concept at ddb.vocnet.org (fetched 2026-11-22).
+# Fixed 2026-11-22: 003-007 were wrong (004-007 shifted by one, 003 "Denkmalfach");
+# same fix as build_dataframe.py (405b843).
 SPARTE_LABELS = {
     "http://ddb.vocnet.org/sparte/sparte001": "Archiv",
     "http://ddb.vocnet.org/sparte/sparte002": "Bibliothek",
-    "http://ddb.vocnet.org/sparte/sparte003": "Denkmalfach",
-    "http://ddb.vocnet.org/sparte/sparte004": "Mediathek",
-    "http://ddb.vocnet.org/sparte/sparte005": "Museum",
-    "http://ddb.vocnet.org/sparte/sparte006": "Sonstige",
-    "http://ddb.vocnet.org/sparte/sparte007": "Wissenschaftliche Einrichtung",
+    "http://ddb.vocnet.org/sparte/sparte003": "Denkmalpflege",
+    "http://ddb.vocnet.org/sparte/sparte004": "Forschung",
+    "http://ddb.vocnet.org/sparte/sparte005": "Mediathek",
+    "http://ddb.vocnet.org/sparte/sparte006": "Museum",
+    "http://ddb.vocnet.org/sparte/sparte007": "Sonstige",
 }
 
 
