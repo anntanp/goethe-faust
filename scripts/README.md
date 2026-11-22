@@ -413,3 +413,32 @@ MISMATCH, NO_LOOKUP, or NO_EXAMPLE.
   ```
   python scripts/validate_sample.py
   ```
+
+## Paper analyses
+
+### `count_ddbedm2014_elements.py`
+Counts, per DDB sector, how many records still use the DDB-EDM elements that
+Rühle, Schulze & Büchner (DC-2014) describe as DDB-specific or not yet
+implemented by Europeana, and records per DDB mapping version. Written for
+the TGDK paper (mocho), 2026-11-22.
+
+- **Input**: `data/items-all-goethe-faust.json.gz` (default; gzipped JSONL, one record per line)
+- **Output** (directory given by `--out-dir`):
+  `ddbedm2014-elements-by-sector.csv` (sector, records, element, 2014 list,
+  records with element, share) and `mapping-version-by-sector.csv` (sector,
+  mapping version, records, first and last ingest date)
+- **Usage**: `python scripts/count_ddbedm2014_elements.py --out-dir output/ [INPUT] [--limit N] [--dry-run] [--force]`
+- **Dependencies**: standard library only
+- **Tests**: `scripts/tests/test_count_ddbedm2014_elements.py`
+  (`.venv/bin/python -m pytest scripts/tests -q`; pytest in `requirements-dev.txt`)
+- **Result (2026-11-22)**: 114,102 of 115,432 records (98.8%) use at least one
+  DDB-specific element; CSVs kept in the notes repo
+  (`fiz/mocho/data/processed/`)
+- **Notes**:
+  - Sector = first URI in `provider-info.domains[]`, as in `analyse_items.py`;
+    labels: sparte001 Archive, 002 Library, 003 Monument, 004 Research,
+    005 Media, 006 Museum, 007 Other
+  - `mapping-version` is DDB's per-dataset mapping version, not a DDB-EDM
+    model version
+  - A gzip stream cannot seek, so an interrupted run restarts from the start
+    (one pass takes about 15 s)
