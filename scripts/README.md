@@ -56,9 +56,9 @@ dispatch class. Accepts `--sector` to target any sparte.
 
 ### `count_htype_by_sector.py`
 Aggregates htype counts per sector × mediatype across all `dctype_sparte*.csv`
-files. Adds human-readable labels from `data/ddbedm/ddbedm-htype.csv`.
+files. Adds vocnet labels (htype, sector, media type) from `../gemea/data/reference/` (`GEMEA_ROOT` overrides the path).
 
-- **Input**: `output/dctype_sparte*.csv`, `data/ddbedm/ddbedm-htype.csv`
+- **Input**: `output/dctype_sparte*.csv`, `../gemea/data/reference/ddb-htypes.csv`, `ddb-sectors.csv`, `ddb-mediatypes.csv`
 - **Output**: `output/htype_by_sector.csv`
   (columns: sector, sector_label, mediatype, htype, htype_label, count)
 - **Usage**: `python scripts/count_htype_by_sector.py`
