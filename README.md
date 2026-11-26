@@ -154,3 +154,21 @@ when connected.
 1. Copy this directory (including `output/ddbedm-goethe-faust.nt`)
 2. Edit `config.env` if needed
 3. Run `./setup.sh up`
+
+## Citation
+
+If you use this corpus, please cite:
+
+```bibtex
+@inproceedings{tan2026navigating,
+  author    = {Tan, Mary Ann and Gesese, Genet Asefa and Sack, Harald},
+  title     = {{Navigating Babel: A Mid-Level Ontology for Cross-Domain Cultural Heritage Discovery}},
+  booktitle = {Proceedings of the Third International Workshop of Semantic Digital Humanities (SemDH 2026) co-located with the Extended Semantic Web Conference 2026 (ESWC 2026)},
+  series    = {{CEUR} Workshop Proceedings},
+  volume    = {4212},
+  publisher = {CEUR-WS.org},
+  year      = {2026},
+  issn      = {1613-0073},
+  url       = {https://ceur-ws.org/Vol-4212/paper3.pdf}
+}
+```
