@@ -418,6 +418,25 @@ MISMATCH, NO_LOOKUP, or NO_EXAMPLE.
 
 ## Paper analyses
 
+### `count_dc_relation.py`
+Counts, per DDB sector and per mapping version, how the records fill `dc:relation`
+(`edm.RDF.ProvidedCHO.relation`): with text, with a URI, or both. Written for the quality
+entry `DDBEDM-19 dc:relation as text` (GeMeA structural inventory), 2026-11-28.
+
+- **Input**: `data/items-all-goethe-faust.json.gz` (default; gzipped JSONL, one record per line)
+- **Output** (directory given by `--out-dir`): `dc-relation-by-sector.csv` and
+  `dc-relation-by-mapping-version.csv` (records, records with dc:relation, with a text value,
+  with a URI value, with both; the sector file also has value counts and a total row)
+- **Usage**: `python scripts/count_dc_relation.py --out-dir output/ [INPUT] [--limit N] [--dry-run] [--force]`
+- **Dependencies**: standard library only; imports helpers from `count_ddbedm2014_elements.py`
+- **Tests**: `scripts/tests/test_count_dc_relation.py`
+- **Result (2026-11-28)**: 0 of 115,432 records hold a `relation` key. The corpus file
+  (fetched by April 2026) lacks the key also for records whose API response of 2026-11-26
+  has it at the same revision (e.g. P5QFMJZ33ZZ2NSSRBAH2LJOCHXRN6PCW, revision 18: 14 values
+  in the API response, together with a `dcRights` key the corpus also lacks). The count
+  therefore says that this snapshot predates the key, not that DDB records have no
+  `dc:relation`.
+
 ### `count_ddbedm2014_elements.py`
 Counts, per DDB sector, how many records still use the DDB-EDM elements that
 Rühle, Schulze & Büchner (DC-2014) describe as DDB-specific or not yet

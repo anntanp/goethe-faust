@@ -1,0 +1,10 @@
+sector,sector_label,records,records_with_relation,records_with_text_value,records_with_uri_value,records_with_text_and_uri,relation_values,text_values,uri_values,other_values
+Museum,Unknown,2,0,0,0,0,0,0,0,0
+http://ddb.vocnet.org/sparte/sparte001,Archive,50230,0,0,0,0,0,0,0,0
+http://ddb.vocnet.org/sparte/sparte002,Library,50214,0,0,0,0,0,0,0,0
+http://ddb.vocnet.org/sparte/sparte003,Monument protection,112,0,0,0,0,0,0,0,0
+http://ddb.vocnet.org/sparte/sparte004,Research,1283,0,0,0,0,0,0,0,0
+http://ddb.vocnet.org/sparte/sparte005,Media,4290,0,0,0,0,0,0,0,0
+http://ddb.vocnet.org/sparte/sparte006,Museum,9216,0,0,0,0,0,0,0,0
+http://ddb.vocnet.org/sparte/sparte007,Other,85,0,0,0,0,0,0,0,0
+(all),(all),115432,0,0,0,0,0,0,0,0
