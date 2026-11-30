@@ -16,7 +16,10 @@ Assumes: - The 2014 elements are those Rühle, Schulze & Büchner (2014, DC-2014
          - An element counts as used when its path holds a non-empty value; lists and single objects
            are both handled, since the JSON has both forms (e.g. Event and Event[]).
          - The sector is the first URI in provider-info.domains[], as in analyse_items.py; labels are the
-           English skos:prefLabel of each concept at ddb.vocnet.org (fetched 2026-11-22).
+           English skos:prefLabel of each concept at ddb.vocnet.org (fetched 2026-11-22), except sectors 3
+           and 5, which use Ann's preferred labels (gemea/data/reference/ddb-sectors-preferred.csv, 2026-11-29).
+         - A domain value that is not a vocnet URI (e.g. the literal "Museum") keeps its value as the code
+           and gets the label "(not a sector URI)"; it is not folded into a sector.
          - A gzip stream cannot seek, so an interrupted run restarts from the beginning; one pass over the
            Goethe-Faust corpus takes a few minutes. Counters are bounded by sectors x elements x versions,
            not by the number of records.
@@ -42,13 +45,14 @@ VERSIONS_CSV = "mapping-version-by-sector.csv"
 SECTOR_LABELS = {
     "http://ddb.vocnet.org/sparte/sparte001": "Archive",
     "http://ddb.vocnet.org/sparte/sparte002": "Library",
-    "http://ddb.vocnet.org/sparte/sparte003": "Monument protection",
+    "http://ddb.vocnet.org/sparte/sparte003": "Monument Preservation",
     "http://ddb.vocnet.org/sparte/sparte004": "Research",
-    "http://ddb.vocnet.org/sparte/sparte005": "Media",
+    "http://ddb.vocnet.org/sparte/sparte005": "Multimedia Library",
     "http://ddb.vocnet.org/sparte/sparte006": "Museum",
     "http://ddb.vocnet.org/sparte/sparte007": "Other",
 }
 NO_SECTOR = "(none)"
+NOT_A_SECTOR_URI = "(not a sector URI)"
 
 # element name -> list of alternative paths into the record; "red" = DDB-specific in 2014,
 # "green" = in EDM but not implemented by Europeana in 2013 (ruehle2014ddbedm, §4, pp. 29-30)
@@ -154,7 +158,7 @@ def scan(input_path: Path, limit) -> tuple:
 
 def sector_label(sector: str) -> str:
     """Ann's label for a sector URI."""
-    return SECTOR_LABELS.get(sector, "Unknown" if sector != NO_SECTOR else NO_SECTOR)
+    return SECTOR_LABELS.get(sector, NOT_A_SECTOR_URI if sector != NO_SECTOR else NO_SECTOR)
 
 
 def element_rows(totals: Counter, element_hits: Counter) -> list:

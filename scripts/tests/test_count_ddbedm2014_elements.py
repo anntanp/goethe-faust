@@ -188,3 +188,13 @@ def test_parse_args_without_input_uses_project_corpus(tmp_path):
 
     assert args.input == script.DEFAULT_INPUT
     assert args.input.name == "items-all-goethe-faust.json.gz"
+
+
+def test_sector_label_uses_preferred_labels_for_sectors_3_and_5():
+    assert script.sector_label("http://ddb.vocnet.org/sparte/sparte003") == "Monument Preservation"
+    assert script.sector_label("http://ddb.vocnet.org/sparte/sparte005") == "Multimedia Library"
+
+
+def test_sector_label_marks_a_literal_domain_value_as_not_a_sector_uri():
+    assert script.sector_label("Museum") == "(not a sector URI)"
+    assert script.sector_label(script.NO_SECTOR) == script.NO_SECTOR
