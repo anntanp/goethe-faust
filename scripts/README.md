@@ -418,6 +418,20 @@ MISMATCH, NO_LOOKUP, or NO_EXAMPLE.
 
 ## Paper analyses
 
+### `count_rdf_types.py`
+Counts the instances of each `rdf:type` class in an N-Triples file. Written for the node
+colours of the SHMARQL entity graph view (classes of the Goethe-Faust store), 2026-12-04.
+
+- **Input**: `output/ddbedm-goethe-faust.nt` (default; the DDB-EDM export loaded into the SHMARQL store)
+- **Output** (`--out`): CSV with `class_iri`, `instances`, sorted by instances
+- **Usage**: `python scripts/count_rdf_types.py --out data/processed/rdf-type-counts.csv [INPUT] [--limit N] [--dry-run] [--force]`
+- **Dependencies**: standard library only; imports helpers from `count_ddbedm2014_elements.py`
+- **Tests**: `scripts/tests/test_count_rdf_types.py`
+- **Result (2026-12-04)**: 9 classes, one pass in about 4 s: `skos:Concept` 717,638;
+  `edm:Agent` 421,995; `edm:WebResource` 312,037; `edm:Event` 158,407; `edm:Place` 117,327;
+  `edm:ProvidedCHO` 115,432; `ore:Aggregation` 115,432; `edm:TimeSpan` 99,930;
+  `edm:PhysicalThing` 55,771 (`data/processed/rdf-type-counts.csv`).
+
 ### `count_dc_relation.py`
 Counts, per DDB sector and per mapping version, how the records fill `dc:relation`
 (`edm.RDF.ProvidedCHO.relation`): with text, with a URI, or both. Written for the quality
